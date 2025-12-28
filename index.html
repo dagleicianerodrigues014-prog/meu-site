@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+
+  <title>Últimas unidades disponíveis</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #e9eef3, #f7f9fb);
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    /* TOPO */
+    .topo {
+      background: linear-gradient(90deg, #0f1a24, #1b2a3a);
+      padding: 12px;
+      text-align: center;
+    }
+
+    .topo img {
+      height: 38px;
+      margin: auto;
+    }
+
+    /* CONTAINER */
+    .container {
+      max-width: 1100px;
+      margin: 16px auto;
+      background: #fff;
+      padding: 16px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+    }
+
+    .titulo {
+      text-align: center;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* CONTEÚDO */
+    .conteudo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* GALERIA */
+    .galeria {
+      background: #fff;
+      border-radius: 10px;
+      padding: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .imagem-principal img {
+      border-radius: 10px;
+    }
+
+    .avisos {
+      margin-top: 12px;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #333;
+    }
+
+    /* INFO */
+    .info {
+      background: #fff;
+      border-radius: 10px;
+      padding: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+
+    .contador {
+      background: #ffecec;
+      color: #a10000;
+      text-align: center;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .dados {
+      font-size: 12px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .produto {
+      border-top: 1px solid #eee;
+      padding-top: 12px;
+    }
+
+    .produto h4 {
+      margin: 0 0 6px;
+      font-size: 15px;
+    }
+
+    .preco {
+      font-size: 22px;
+      font-weight: 700;
+      color: #1b7e00;
+    }
+
+    .disponivel {
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      background: linear-gradient(180deg, #32a000, #1f6f00);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    /* 🔥 MOBILE REAL */
+    @media (max-width: 768px) {
+
+      .container {
+        margin: 10px;
+        padding: 14px;
+      }
+
+      .conteudo {
+        grid-template-columns: 1fr;
+      }
+
+      .titulo {
+        font-size: 17px;
+      }
+
+      .preco {
+        font-size: 24px;
+      }
+
+      .btn {
+        font-size: 16px;
+        padding: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="topo">
+    <img src="logo.png" alt="Logo">
+  </div>
+
+  <div class="container">
+    <div class="titulo">Últimas unidades disponíveis</div>
+
+    <div class="conteudo">
+
+      <div class="galeria">
+        <div class="imagem-principal">
+          <img src="iphone.jpg" alt="Produto">
+        </div>
+
+        <div class="avisos">
+          ⚠️ Cada usuário tem até 17 minutos para adquirir<br>
+          ⚠️ Produtos novos<br>
+          ⚠️ 30 dias para troca
+        </div>
+      </div>
+
+      <div class="info">
+
+        <div class="contador">
+          VENDA PARCIAL SE ENCERRA:<br>
+          <span id="tempo">--</span>
+        </div>
+
+        <div class="dados">
+          VISITAS: 8.788 | COMPRADORES: 3.441<br>
+          Origem: MOSTRUÁRIO
+        </div>
+
+        <div class="produto">
+          <h4>iPhone 12 Pro Max</h4>
+          <div class="preco">R$ 237,53</div>
+          <div class="disponivel">114 disponíveis</div>
+
+          <form action="dados.html" method="GET">
+            <input type="hidden" name="produto" value="iPhone 12 Pro Max">
+            <input type="hidden" name="preco" value="237,53">
+            <button class="btn">COMPRAR</button>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<script>
+  let tempo = 17 * 60;
+  const el = document.getElementById('tempo');
+
+  function atualizar() {
+    let m = Math.floor(tempo / 60);
+    let s = tempo % 60;
+    el.textContent = `${m}m ${s}s`;
+
+    if (tempo <= 0) {
+      el.textContent = 'ENCERRADO';
+      return;
+    }
+    tempo--;
+  }
+
+  atualizar();
+  setInterval(atualizar, 1000);
+</script>
+
+</body>
+</html>

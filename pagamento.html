@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento via PIX</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #f1f5f9, #e2e8f0);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .box {
+      background: #fff;
+      width: 100%;
+      max-width: 420px;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .pedido {
+      background: #f8fafc;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .valor {
+      font-size: 26px;
+      font-weight: 700;
+      color: #15803d;
+      margin: 15px 0;
+    }
+
+    .pix-box {
+      border: 2px dashed #22c55e;
+      padding: 14px;
+      border-radius: 10px;
+      margin-bottom: 15px;
+      word-break: break-all;
+      font-size: 13px;
+      background: #f0fdf4;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .pix-box:hover {
+      background: #dcfce7;
+    }
+
+    .pix-box small {
+      display: block;
+      margin-top: 6px;
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .qr img {
+      width: 220px;
+      margin: 15px auto;
+    }
+
+    .info {
+      font-size: 12px;
+      color: #334155;
+      line-height: 1.6;
+    }
+
+    /* MOBILE */
+    @media (max-width: 480px) {
+      body {
+        padding: 15px;
+        align-items: flex-start;
+      }
+
+      .box {
+        max-width: 100%;
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      h1 {
+        font-size: 20px;
+      }
+
+      .valor {
+        font-size: 24px;
+      }
+
+      .qr img {
+        width: 100%;
+        max-width: 220px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Pagamento via PIX</h1>
+
+  <div class="pedido" id="pedidoInfo"></div>
+
+  <div class="valor" id="valorInfo"></div>
+
+  <div class="pix-box" onclick="copiarPix()">
+    <strong>Chave PIX:</strong><br>
+    <span id="chavePix">
+00020126550014br.gov.bcb.pix0133dagleicianerodrigues014@gmail.com5204000053039865406237.535802BR5925Jose Claudio Leonardo Dos6009Sao Paulo62290525REC694FDF51BF56C34705164463043A77
+    </span>
+    <small>Toque para copiar</small>
+  </div>
+
+  <div class="qr">
+    <img src="qr-pix.png" alt="QR Code PIX">
+  </div>
+
+  <div class="info">
+    Após a confirmação do pagamento, um e-mail de confirmação será enviado para você. Seu pedido será processado automaticamente.
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+
+  const produto = params.get('produto') || 'Produto não informado';
+  const preco = params.get('preco') || '--';
+  const pedido = Math.floor(Math.random() * 900000 + 100000);
+
+  document.getElementById('pedidoInfo').innerHTML = `
+    <strong>Pedido:</strong> #${pedido}<br>
+    <strong>Produto:</strong> ${produto}
+  `;
+
+  document.getElementById('valorInfo').textContent = 'R$ ' + preco;
+
+  function copiarPix() {
+    const chave = document.getElementById('chavePix').innerText.trim();
+    navigator.clipboard.writeText(chave).then(() => {
+      alert('Chave PIX copiada com sucesso!');
+    });
+  }
+</script>
+
+</body>
+</html>

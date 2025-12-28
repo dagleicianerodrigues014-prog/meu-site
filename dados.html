@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dados para Entrega</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(180deg, #eef2f6, #f8fafc);
+    }
+
+    .topo {
+      background: linear-gradient(90deg, #0f1a24, #1b2a3a);
+      padding: 15px;
+      text-align: center;
+      color: white;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 30px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+    }
+
+    h2 {
+      margin-top: 0;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .produto {
+      background: #f4f6f8;
+      padding: 15px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+
+    .produto strong {
+      font-size: 16px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 500;
+      font-size: 13px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
+    input:focus {
+      outline: none;
+      border-color: #2d8f00;
+      box-shadow: 0 0 6px rgba(45,143,0,0.3);
+    }
+
+    .btn {
+      width: 100%;
+      background: linear-gradient(180deg, #32a000, #1f6f00);
+      color: white;
+      border: none;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+
+    /* 🔄 LOADING */
+    .loading {
+      display: none;
+      text-align: center;
+      margin-top: 20px;
+    }
+
+    .spinner {
+      width: 42px;
+      height: 42px;
+      border: 4px solid #e5e7eb;
+      border-top: 4px solid #16a34a;
+      border-radius: 50%;
+      animation: girar 1s linear infinite;
+      margin: auto;
+    }
+
+    @keyframes girar {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .seguranca {
+      margin-top: 15px;
+      font-size: 12px;
+      text-align: center;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topo">
+    <h3>Finalizar Pedido</h3>
+  </div>
+
+  <div class="container">
+    <h2>Dados para Entrega</h2>
+
+    <div class="produto">
+      <strong id="produtoNome">Produto</strong><br>
+      <span id="produtoPreco">Preço</span>
+    </div>
+
+    <form id="formEntrega">
+
+      <input type="hidden" name="produto" id="produtoInput">
+      <input type="hidden" name="preco" id="precoInput">
+      <input type="hidden" name="id" id="pedidoInput">
+
+      <label>Nome completo</label>
+      <input type="text" required>
+
+      <label>CPF</label>
+      <input
+        type="tel"
+        inputmode="numeric"
+        maxlength="14"
+        placeholder="000.000.000-00"
+        oninput="formatarCPF(this)"
+        required
+      >
+
+      <label>Telefone / WhatsApp</label>
+      <input
+        type="tel"
+        inputmode="numeric"
+        maxlength="11"
+        placeholder="Somente números"
+        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+        required
+      >
+
+      <label>CEP</label>
+      <input
+        type="tel"
+        inputmode="numeric"
+        maxlength="8"
+        placeholder="Somente números"
+        oninput="this.value = this.value.replace(/[^0-9]/g, '')"
+        required
+      >
+
+      <label>Rua e número</label>
+      <input type="text" required>
+
+      <label>Bairro</label>
+      <input type="text" required>
+
+      <label>Cidade / Estado</label>
+      <input type="text" required>
+
+      <button class="btn">IR PARA PAGAMENTO</button>
+    </form>
+
+    <!-- LOADING -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p style="font-size:13px; color:#555; margin-top:10px;">
+        Processando pedido...
+      </p>
+    </div>
+
+    <div class="seguranca">
+      🔒 Seus dados estão protegidos e serão usados apenas para entrega.
+    </div>
+  </div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+
+  const produto = params.get('produto') || 'Produto não informado';
+  const preco = params.get('preco') || '--';
+  const pedido = Math.floor(Math.random() * 900000 + 100000);
+
+  document.getElementById('produtoNome').textContent = produto;
+  document.getElementById('produtoPreco').textContent = 'R$ ' + preco;
+
+  document.getElementById('produtoInput').value = produto;
+  document.getElementById('precoInput').value = preco;
+  document.getElementById('pedidoInput').value = pedido;
+
+  function formatarCPF(input) {
+    let v = input.value.replace(/\D/g, '').slice(0, 11);
+    v = v.replace(/(\d{3})(\d)/, '$1.$2');
+    v = v.replace(/(\d{3})(\d)/, '$1.$2');
+    v = v.replace(/(\d{3})(\d{1,2})$/, '$1-$2');
+    input.value = v;
+  }
+
+  const form = document.getElementById('formEntrega');
+  const loading = document.getElementById('loading');
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+
+    form.style.display = 'none';
+    loading.style.display = 'block';
+
+    setTimeout(() => {
+      const params = new URLSearchParams(new FormData(form));
+      window.location.href = 'pagamento.html?' + params.toString();
+    }, 3000); // ⏱️ 3 segundos
+  });
+</script>
+
+</body>
+</html>
